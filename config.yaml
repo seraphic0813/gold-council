@@ -39,3 +39,4 @@ gates:                       # 1つでも当てはまったら WAIT
 
 notify:
   slack_channel: "#gold-council"
+  slack_channel_id: C0CP2K3CQ14   # 非公開チャンネル

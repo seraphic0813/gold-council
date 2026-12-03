@@ -38,7 +38,7 @@ W03・W04 の案すべてについて、平常スプレッドと3倍スプレッ
 1. `logs/YYYY-MM-DD_HHMM_<scheduled|retrigger>.md` に、全ワーカーの出力・W05の計算結果・判定の過程・最終出力を保存する
 2. `state/levels.json` を更新する（再議論ライン、最終実行時刻、判定、追加議論の回数）
 3. コミットして push する（メッセージ例：`council: 2026-12-04 08:47 WAIT`）
-4. `templates/slack_message.md` の形で、config の Slack チャンネルに送る
+4. `templates/slack_message.md` の形で、config の `slack_channel_id` に Slack コネクタで送る（ログのURLは `https://github.com/seraphic0813/gold-council/blob/main/logs/<ファイル名>`）
 
 ## 失敗したとき
 - ワーカーが失敗したら1回だけやり直す。2回目も失敗したら、その担当は「取得失敗」として扱い、判定は WAIT にする

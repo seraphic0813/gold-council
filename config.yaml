@@ -1,0 +1,41 @@
+# gold-council 設定ファイル
+# 数値を変えるときはここだけ直す。指示書やスクリプトはここを読む。
+
+instrument:
+  symbol: XAUUSD
+  broker: Vantage (MT5)
+  contract_size_oz: 100      # 1ロット = 100oz。MT5の「仕様」→「契約サイズ」で要確認
+  min_lot: 0.01              # 0.01ロット = 1oz
+  lot_step: 0.01
+  normal_spread_usd: 0.30    # 平常時の想定スプレッド。実測したら更新する
+
+account:
+  balance_jpy: 200000
+  risk_pct: 1.0              # 1トレードの最大損失 = 2,000円
+  currency: JPY
+
+schedule_jst:                # フル議論の時刻（スケジュールタスク側と合わせる）
+  - "08:47"                  # 東京前
+  - "15:53"                  # ロンドン前
+  - "21:41"                  # NY・米指標前
+
+# 実行モード
+#   lite: ワーカーを4体にまとめて実行（Proプラン向け。使用量を節約）
+#   full: 7体を1体ずつ実行（Max以上向け）
+mode: lite
+models:
+  worker: sonnet             # ワーカーのモデル
+  coordinator: inherit       # まとめ役は実行セッションのモデル
+
+retrigger:
+  max_extra_runs_per_day: 1  # 再議論ラインに触れたときの追加議論は1日1回まで
+
+gates:                       # 1つでも当てはまったら WAIT
+  event_blackout_before_min: 30
+  event_blackout_after_min: 15
+  max_spread_multiple: 2.0
+  no_weekend_carry: true
+  max_price_source_gap_pct: 0.3   # ソース間の価格差がこれを超えたら要再確認
+
+notify:
+  slack_channel: "#gold-council"

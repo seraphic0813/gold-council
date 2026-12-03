@@ -1,11 +1,11 @@
 {
-  "updated_jst": "2026-12-03T20:00:00+09:00",
+  "updated_jst": "2026-12-03T21:43:00+09:00",
   "last_verdict": "WAIT",
-  "last_price": 3700,
+  "last_price": 3670,
   "retrigger": {
     "above": 3720,
     "below": 3600,
-    "note": "試運転（12/3）の結果から。$3,700〜3,720の抵抗帯を上抜けるか、$3,600を割るか"
+    "note": "12/3 21:43 定期（NY前）。W07 VETOでWAIT。$3,700〜3,720の抵抗帯上抜けか、$3,600割れで再議論"
   },
   "extra_runs_date": "2026-12-03",
   "extra_runs_today": 0
